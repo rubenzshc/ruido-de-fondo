@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Ruido de Fondo: historias, sonidos y conflictos de nuestro tiempo. Música, cultura, política y tecnología.">
+  <title>Ruido de Fondo — Música, cultura, política y tecnología</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #151515;
+      --panel-2: #1c1c1c;
+      --paper: #e9e9e5;
+      --muted: #92928e;
+      --line: #343434;
+      --red: #e53935;
+      --mono: "Courier New", Courier, monospace;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 75% 0%, rgba(229,57,53,.07), transparent 35rem),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .055;
+      z-index: 10;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 0 15px; border-bottom: 1px solid var(--line);
+      color: var(--muted); font: 11px var(--mono); letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .signal { display: inline-flex; align-items: center; gap: 9px; }
+    .signal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px rgba(229,57,53,.8); }
+    header { padding: 34px 0 24px; }
+    .brand-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .brand {
+      margin: 0; font-size: clamp(2.7rem, 8vw, 6.2rem); line-height: .82;
+      font-weight: 950; letter-spacing: -.085em; text-transform: uppercase;
+    }
+    .brand .dot { color: var(--red); }
+    .edition {
+      color: var(--muted); font: 11px/1.7 var(--mono); text-align: right;
+      text-transform: uppercase; letter-spacing: .08em; padding-top: 6px;
+    }
+    .edition strong { color: var(--paper); font-weight: 400; }
+    .tagline {
+      margin: 25px 0 0; color: #b6b6b1; font: 12px var(--mono);
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 0; margin-top: 27px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    nav a {
+      padding: 14px 22px 14px 0; margin-right: 28px;
+      color: #c7c7c2; font: 12px var(--mono); letter-spacing: .08em;
+      text-transform: uppercase; transition: color .2s ease;
+    }
+    nav a:hover { color: var(--red); }
+    .hero {
+      padding: clamp(42px, 8vw, 88px) 0 58px;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr);
+      gap: 48px; align-items: end;
+    }
+    .eyebrow { color: var(--red); font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .hero h2 {
+      max-width: 760px; margin: 18px 0 0;
+      font-size: clamp(2.3rem, 6vw, 5.4rem); line-height: .96;
+      letter-spacing: -.065em; font-weight: 900; text-transform: uppercase;
+    }
+    .hero h2 span { color: var(--red); }
+    .hero-aside {
+      border-left: 1px solid var(--line); padding: 4px 0 4px 24px;
+      color: var(--muted); font-size: 14px; max-width: 310px;
+    }
+    .hero-aside p { margin: 0 0 16px; }
+    .hero-aside .micro { color: var(--paper); font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .feature {
+      display: grid; grid-template-columns: 1fr 150px; gap: 24px;
+      padding: clamp(24px, 4vw, 42px); background: linear-gradient(135deg, #191919, #111);
+      border: 1px solid #292929; position: relative; overflow: hidden;
+    }
+    .feature::before {
+      content: "RDF / 001"; position: absolute; right: 22px; top: 18px;
+      color: #555; font: 10px var(--mono); letter-spacing: .14em;
+    }
+    .feature-copy { position: relative; z-index: 1; }
+    .feature h3 {
+      max-width: 720px; margin: 14px 0 12px;
+      font-size: clamp(1.8rem, 4.2vw, 3.7rem); line-height: .98;
+      letter-spacing: -.055em; text-transform: uppercase;
+    }
+    .feature p { max-width: 620px; margin: 0; color: #aaa; font-size: 15px; }
+    .feature-meta { color: var(--muted); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .read-link {
+      display: inline-flex; align-items: center; gap: 12px; margin-top: 27px;
+      color: var(--red); font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase;
+      transition: gap .2s ease;
+    }
+    .read-link:hover { gap: 19px; }
+    .feature-mark {
+      align-self: stretch; display: grid; place-items: center; min-height: 190px;
+      color: rgba(229,57,53,.85); font: 900 clamp(5rem, 12vw, 9rem)/.8 var(--sans);
+      letter-spacing: -.13em; transform: skewY(-8deg); user-select: none;
+      text-shadow: 5px 5px 0 rgba(229,57,53,.12), -2px 0 0 rgba(255,255,255,.08);
+    }
+    .section { padding: 65px 0 20px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; text-transform: uppercase; }
+    .section-head span { color: var(--muted); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 18px; }
+    .card {
+      min-height: 185px; padding: 22px; background: #101010; border: 1px solid #242424;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color .2s, transform .2s, background .2s;
+    }
+    .card:hover { border-color: var(--red); transform: translateY(-3px); background: #141414; }
+    .card .category { color: var(--red); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .card h3 { margin: 17px 0 12px; font-size: 21px; line-height: 1.08; letter-spacing: -.04em; text-transform: uppercase; }
+    .card .card-bottom { display: flex; justify-content: space-between; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .panel {
+      padding: 28px; background: #101010; border: 1px solid #242424; min-height: 190px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .panel h3 { margin: 12px 0 8px; font-size: 28px; text-transform: uppercase; letter-spacing: -.05em; }
+    .panel p { max-width: 430px; margin: 0; color: var(--muted); font-size: 14px; }
+    .panel .read-link { margin-top: 22px; }
+    .coming { color: var(--red); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    footer { margin-top: 76px; padding: 24px 0 35px; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { font-size: 19px; font-weight: 900; letter-spacing: -.06em; text-transform: uppercase; }
+    .footer-brand span { color: var(--red); }
+    footer p { margin: 7px 0 0; color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .social { color: #c7c7c2; font: 11px var(--mono); text-transform: uppercase; }
+    .social:hover { color: var(--red); }
+    .glitch { animation: tune 650ms steps(2, end) 1 both; }
+    @keyframes tune {
+      0% { opacity: .35; text-shadow: -4px 0 var(--red), 4px 0 #aaa; transform: translateX(2px); clip-path: inset(35% 0 45% 0); }
+      25% { opacity: .8; text-shadow: 3px 0 var(--red), -3px 0 #aaa; transform: translateX(-2px); clip-path: inset(10% 0 70% 0); }
+      50% { opacity: .55; text-shadow: -2px 0 var(--red), 2px 0 #aaa; clip-path: inset(65% 0 10% 0); }
+      100% { opacity: 1; text-shadow: none; transform: none; clip-path: inset(0); }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .topline { font-size: 9px; }
+      .brand-row { display: block; }
+      .edition { text-align: left; margin-top: 17px; }
+      nav { gap: 0 18px; }
+      nav a { margin-right: 0; padding: 12px 0; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 55px; }
+      .hero-aside { max-width: 480px; }
+      .feature { grid-template-columns: 1fr; }
+      .feature-mark { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 155px; }
+      .split { grid-template-columns: 1fr; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topline">
+      <span>Publicación independiente</span>
+      <span class="signal"><i class="signal-dot"></i> Señal abierta</span>
+      <span>Buenos Aires · 2026</span>
+    </div>
+
+    <header>
+      <div class="brand-row">
+        <h1 class="brand" id="brand">RUIDO DE FONDO<span class="dot">.</span></h1>
+        <div class="edition">MÚSICA / CULTURA / POLÍTICA / TECNOLOGÍA<br><strong>Una publicación en construcción</strong></div>
+      </div>
+      <p class="tagline">Historias, sonidos y conflictos de nuestro tiempo.</p>
+      <nav aria-label="Navegación principal">
+        <a href="#notas">Notas</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#archivo">Archivo</a>
+        <a href="#instagram">Instagram</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Frecuencia independiente — 001</div>
+          <h2 id="hero-title">Lo que suena mientras todo lo demás intenta <span>hacerse escuchar.</span></h2>
+        </div>
+        <aside class="hero-aside">
+          <p>Un espacio para pensar la música y la cultura más allá de la superficie. Discos, escenas, imágenes, tecnologías y conflictos de nuestro tiempo.</p>
+          <div class="micro">Explorar la señal ↓</div>
+        </aside>
+      </section>
+
+      <section class="feature" id="nota-destacada">
+        <div class="feature-copy">
+          <div class="feature-meta">01 — Nota destacada / Música y política</div>
+          <h3>Fenian: música para tiempos de genocidio y cinismo</h3>
+          <p>Kneecap, memoria irlandesa, Palestina y una generación que convirtió la música en territorio de conflicto.</p>
+          <a class="read-link" href="#notas">Leer nota <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="feature-mark" aria-hidden="true">RF</div>
+      </section>
+
+      <section class="section" id="notas">
+        <div class="section-head">
+          <h2>Notas</h2>
+          <span>Textos / Crónicas / Reseñas</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#nota-destacada">
+            <div>
+              <div class="category">Música / Política</div>
+              <h3>Fenian: música para tiempos de genocidio y cinismo</h3>
+            </div>
+            <div class="card-bottom"><span>Kneecap</span><span>Leer ↗</span></div>
+          </a>
+          <a class="card" href="#archivo">
+            <div>
+              <div class="category">Archivo / Cultura</div>
+              <h3>Próximas historias por venir</h3>
+            </div>
+            <div class="card-bottom"><span>En preparación</span><span>Muy pronto</span></div>
+          </a>
+          <a class="card" href="#archivo">
+            <div>
+              <div class="category">Arte / Tecnología</div>
+              <h3>Imágenes, máquinas y otras interferencias</h3>
+            </div>
+            <div class="card-bottom"><span>En preparación</span><span>Muy pronto</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="section split" id="podcast">
+        <div class="panel">
+          <div>
+            <div class="coming">02 — En preparación</div>
+            <h3>Podcast</h3>
+            <p>Conversaciones, discos, escenas y todo aquello que merezca ser escuchado.</p>
+          </div>
+          <span class="read-link">Próximamente <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="panel" id="archivo">
+          <div>
+            <div class="coming">03 — En construcción</div>
+            <h3>Archivo</h3>
+            <p>Un espacio para reunir notas, entrevistas, registros y materiales que vayan formando el recorrido de Ruido de Fondo.</p>
+          </div>
+          <span class="read-link">Explorar próximamente <span aria-hidden="true">↗</span></span>
+        </div>
+      </section>
+
+      <section class="section" id="instagram">
+        <div class="section-head">
+          <h2>Seguí la señal</h2>
+          <span>Redes / Comunidad</span>
+        </div>
+        <div class="panel" style="margin-top:18px; min-height:150px;">
+          <div>
+            <div class="coming">04 — Instagram</div>
+            <h3>@ruidodefondo</h3>
+            <p>Fragmentos de notas, recomendaciones, imágenes y novedades del proyecto.</p>
+          </div>
+          <a class="read-link" href="#" aria-label="Agregar enlace al Instagram de Ruido de Fondo" onclick="alert('Cuando tengas creada la cuenta, reemplazamos este enlace por la dirección de Instagram.'); return false;">Agregar enlace de Instagram <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-row">
+        <div>
+          <div class="footer-brand">RUIDO DE FONDO<span>.</span></div>
+          <p>Música · Cultura · Política · Tecnología</p>
+        </div>
+        <a class="social" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Volver arriba ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Pequeño efecto de sintonización al entrar.
+    window.addEventListener("DOMContentLoaded", () => {
+      const brand = document.getElementById("brand");
+      brand.classList.add("glitch");
+      window.setTimeout(() => brand.classList.remove("glitch"), 750);
+    });
+  </script>
+</body>
+</html>
